@@ -5,7 +5,7 @@ Video tiếng Việt → phụ đề + bản dịch: ffmpeg, VAD + ASR có times
 Đọc trước: [docs/RULES.md](docs/RULES.md) > [docs/PRD.md](docs/PRD.md) > [ARCHITECTURE](docs/ARCHITECTURE.md), [DESIGN](docs/DESIGN.md), [TASKS](docs/TASKS.md), [PROGRESS](docs/PROGRESS.md).
 
 ## Trạng thái (2026-12-24)
-- Mới dựng: 6 docs + một hàm lõi có test (xem PROGRESS). Chưa có dữ liệu, model hay số đo.
+- A1 xong: tập đánh giá 20 file (manifest trong `data/`, audio dựng bằng `python -m subs.evalset` vào `SUBS_CACHE`). Chưa có model hay số đo chất lượng.
 - Việc tiếp: mục đầu tiên chưa tick trong `docs/TASKS.md`.
 
 ## Gotchas
