@@ -8,3 +8,9 @@
 - Kết quả đo (tự chạy): 20 file, tổng 2490 s, mỗi file 71,5–182,6 s (median 128,7; file dài nhất hơi quá 3 phút), 187 cue (6–14/file), 187 id câu khác nhau. Kiểm: khoảng giữa clip toàn mẫu 0, mọi clip có tín hiệu, độ dài wav khớp mốc cuối.
 - Gold: `start/end` mỗi cue = ranh giới clip trong file ghép (chính xác theo mẫu). Clip FLEURS có chút lặng đầu/cuối nên gold là cận ngoài của lời nói, không phải mốc từ; lệch đo ở A3 có sai số nền cỡ đó (chưa đo).
 - Hạn chế: mỗi cue gold là cả câu FLEURS (thường 8–20 s), dài hơn cue phụ đề thật (≤ 7 s). Gold dùng để đo lệch bắt đầu/kết thúc của câu và WER, chưa phải gold cho luật cắt cue.
+
+## Model A2 (ASR + VAD)
+- ASR: `hynt/Zipformer-30M-RNNT-6000h`, revision `ad6f873b5f5b6ed083821253a88d81afed2505c4`, bản int8, qua sherpa-onnx 2.0.4 (pip), greedy search. License **CC-BY-NC-ND-4.0** (theo thẻ HF): chỉ phi thương mại, không sửa đổi model; giao diện demo phải ghi rõ. Model để ngoài repo (`SUBS_CACHE/models/zipformer30m`), `subs.asr.download` tải đúng revision.
+- VAD: `silero_vad.onnx` từ release `asr-models` của k2-fsa/sherpa-onnx (file onnx, không phải exe), SHA-256 `9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6`; license MIT (silero-vad, chưa kiểm lại trong phiên này, unverified). Đoạn VAD tối đa 20 s.
+- Đo (tự chạy, `python -m subs.asr`, CPU 4 luồng, 20 file A1, 2490 s): **WER corpus 14,5 %** (0,1454; chuẩn hoá: NFC, chữ thường, bỏ dấu câu; ref = ghép câu gold vi), RTF 0,09–0,11. Ở vi-asr-bench cùng model đạt 9,1 % trên FLEURS test từng câu; chênh có thể do VAD cắt/bỏ sót hoặc số đọc thành chữ so với ref viết số, **chưa tách nguyên nhân**.
+- Timestamp từ = thời điểm bắt đầu token BPE đầu từ. Đo sơ (185 cue có từ rơi trong ±1 s quanh cue gold, chưa phải số A3 chính thức): từ đầu muộn hơn gold start median 1,15 s, từ cuối kết thúc sớm hơn gold end median 1,06 s — khớp với lặng đầu/cuối clip FLEURS đã nêu ở trên, nên gold là cận ngoài.
