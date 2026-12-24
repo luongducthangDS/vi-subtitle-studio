@@ -7,6 +7,7 @@ Video tiếng Việt → phụ đề + bản dịch: ffmpeg, VAD + ASR có times
 ## Trạng thái (2026-12-24)
 - A1 xong: tập đánh giá 20 file (manifest trong `data/`, audio dựng bằng `python -m subs.evalset` vào `SUBS_CACHE`).
 - A2 xong: `python -m subs.asr` (cần sherpa-onnx; venv của `_night/cache/vi-asr-bench/venv` có sẵn), WER 14,5 % trên A1, kết quả từng file ở `SUBS_CACHE/asr/*.json`. Model NC-ND.
+- A3 xong: `python -m subs.cues` (cần kết quả A2 trong cache), vi phạm luật 9,2 %, xem DATA.md.
 - Việc tiếp: mục đầu tiên chưa tick trong `docs/TASKS.md`.
 
 ## Gotchas
